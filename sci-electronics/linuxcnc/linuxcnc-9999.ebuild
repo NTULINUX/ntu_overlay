@@ -46,10 +46,13 @@ RDEPEND="
 	dev-lang/tk
 	dev-libs/glib
 	dev-libs/libedit
+	dev-libs/libfmt
+	dev-libs/libgpiod
 	dev-libs/libmodbus
 	dev-tcltk/blt
 	dev-tcltk/bwidget
 	dev-tcltk/tclx
+	dev-util/intltool
 	sys-devel/gettext
 	sys-libs/ncurses
 	sys-process/procps
@@ -64,7 +67,8 @@ RDEPEND="
 	x11-libs/libXinerama
 	x11-libs/qscintilla[designer]
 "
-DEPEND="${RDEPEND}
+DEPEND="
+	${RDEPEND}
 	app-text/asciidoc
 	dev-ruby/asciidoctor
 "
