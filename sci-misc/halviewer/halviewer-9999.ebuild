@@ -23,6 +23,7 @@ RDEPEND="
 	${PYTHON_DEPS}
 	$(python_gen_cond_dep '
 		dev-python/graphviz[${PYTHON_USEDEP}]
+		dev-python/pyqt6[gui,widgets,${PYTHON_USEDEP}]
 		sci-electronics/linuxcnc[${PYTHON_SINGLE_USEDEP}]
 	')
 "
