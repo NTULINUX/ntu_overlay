@@ -19,7 +19,9 @@ RDEPEND="
 	${PYTHON_DEPS}
 	$(python_gen_cond_dep '
 		sci-electronics/linuxcnc[${PYTHON_SINGLE_USEDEP}]
+		dev-python/pyqt6[gui,opengl,svg,widgets,${PYTHON_USEDEP}]
 	')
+	dev-qt/qttools:6[designer]
 "
 DEPEND="${RDEPEND}"
 

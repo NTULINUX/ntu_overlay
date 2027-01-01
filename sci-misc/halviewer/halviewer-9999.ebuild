@@ -11,13 +11,13 @@ DESCRIPTION="Graphical halviewer for LinuxCNC"
 HOMEPAGE="https://github.com/multigcs/halviewer"
 EGIT_REPO_URI="https://github.com/multigcs/halviewer.git"
 
-PATCHES=(
-	"${FILESDIR}/${PN}-use-qt6.patch"
-)
-
 LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64"
+
+PATCHES=(
+	"${FILESDIR}/${PN}-use-qt6.patch"
+)
 
 RDEPEND="
 	${PYTHON_DEPS}

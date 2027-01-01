@@ -7,7 +7,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{12..14} )
 
-inherit desktop git-r3 linux-info check-reqs flag-o-matic python-single-r1 python-utils-r1 xdg-utils
+inherit check-reqs desktop flag-o-matic git-r3 linux-info python-single-r1 python-utils-r1 xdg-utils
 
 DESCRIPTION="An open source CNC machine controller"
 HOMEPAGE="https://www.linuxcnc.org/"
@@ -17,31 +17,39 @@ LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="~amd64"
 
+IUSE="minimal qtpyvcp-deps"
+REQUIRED_USE="${PYTHON_REQUIRED_USE}"
+
 RDEPEND="
 	${PYTHON_DEPS}
 	$(python_gen_impl_dep 'tk(+)')
 	$(python_gen_cond_dep '
-		dev-libs/boost[numpy,python,${PYTHON_USEDEP}]
-		dev-python/deepdiff[${PYTHON_USEDEP}]
-		dev-python/docopt[${PYTHON_USEDEP}]
-		dev-python/pip[${PYTHON_USEDEP}]
-		dev-python/psutil[${PYTHON_USEDEP}]
+		dev-libs/boost[python,${PYTHON_USEDEP}]
+		dev-python/numpy[${PYTHON_USEDEP}]
 		dev-python/pygobject[${PYTHON_USEDEP}]
 		dev-python/pyopengl[${PYTHON_USEDEP}]
-		dev-python/pyqt6[dbus,designer,gui,multimedia,opengl,quick3d,svg,widgets,xml,${PYTHON_USEDEP}]
-		dev-python/pyqtgraph[${PYTHON_USEDEP}]
-		dev-python/pyserial[${PYTHON_USEDEP}]
-		dev-python/pyside[dbus,designer,gui,multimedia,numpy,opengl,quick3d,svg,tools,uitools,widgets,xml,${PYTHON_USEDEP}]
-		dev-python/python-dateutil[${PYTHON_USEDEP}]
 		dev-python/python-xlib[${PYTHON_USEDEP}]
-		dev-python/pyudev[${PYTHON_USEDEP}]
 		dev-python/pyzmq[${PYTHON_USEDEP}]
-		dev-python/qscintilla[${PYTHON_USEDEP}]
-		dev-python/qtpy[dbus,designer,gui,multimedia,opengl,pyqt6,quick3d,svg,widgets,xml,${PYTHON_USEDEP}]
-		dev-python/simpleeval[${PYTHON_USEDEP}]
-		dev-python/sqlalchemy[${PYTHON_USEDEP}]
 		dev-python/yapps2[${PYTHON_USEDEP}]
 	')
+	!minimal? ( $(python_gen_cond_dep '
+		dev-python/dbus-python[${PYTHON_USEDEP}]
+		dev-python/pyside[uitools,${PYTHON_USEDEP}]
+		dev-python/qscintilla[${PYTHON_USEDEP}]
+		dev-python/qtpy[gui,opengl,svg,widgets,${PYTHON_USEDEP}]
+		dev-qt/qtbase[X,opengl]
+		dev-qt/qtdeclarative[opengl]
+		dev-qt/qttools[opengl]
+	') )
+	qtpyvcp-deps? ( $(python_gen_cond_dep '
+		dev-python/docopt[${PYTHON_USEDEP}]
+		dev-python/psutil[${PYTHON_USEDEP}]
+		dev-python/pyside[designer,gui,opengl,quick3d,svg,tools,uitools,widgets,${PYTHON_USEDEP}]
+		dev-python/pyserial[${PYTHON_USEDEP}]
+		dev-python/python-dateutil[${PYTHON_USEDEP}]
+		dev-python/pyudev[${PYTHON_USEDEP}]
+		dev-python/sqlalchemy[sqlite,${PYTHON_USEDEP}]
+	') )
 	dev-lang/tcl
 	dev-lang/tk
 	dev-libs/glib
@@ -53,6 +61,7 @@ RDEPEND="
 	dev-tcltk/bwidget
 	dev-tcltk/tclx
 	dev-util/intltool
+	media-libs/mesa[X]
 	sys-devel/gettext
 	sys-libs/ncurses
 	sys-process/procps
@@ -60,12 +69,11 @@ RDEPEND="
 	virtual/libudev
 	virtual/libusb:1
 	virtual/opengl
-	x11-base/xorg-server
+	x11-base/xorg-server[-minimal]
 	x11-libs/gdk-pixbuf[gif]
-	x11-libs/gtk+:3
+	x11-libs/gtk+:3[X]
 	x11-libs/gtksourceview:4
 	x11-libs/libXinerama
-	x11-libs/qscintilla[designer]
 "
 DEPEND="
 	${RDEPEND}
