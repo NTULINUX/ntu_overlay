@@ -26,6 +26,7 @@ RDEPEND="
 	$(python_gen_cond_dep '
 		dev-libs/boost[python,${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
+		dev-python/pybind11[${PYTHON_USEDEP}]
 		dev-python/pygobject[${PYTHON_USEDEP}]
 		dev-python/pyopengl[${PYTHON_USEDEP}]
 		dev-python/python-xlib[${PYTHON_USEDEP}]
@@ -62,6 +63,7 @@ RDEPEND="
 	dev-tcltk/tclx
 	dev-util/intltool
 	media-libs/mesa[X]
+	net-libs/libtirpc
 	sys-devel/gettext
 	sys-libs/ncurses
 	sys-process/procps
